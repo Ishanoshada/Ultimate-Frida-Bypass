@@ -4,6 +4,9 @@
 
 A comprehensive Frida script that bypasses all security protections in Talsec, freeRASP, FreeRASP KMP, Flutter applications, and similar Android security frameworks. This script provides **19 layers of protection bypass**, making it one of the most complete anti-detection scripts available.
 
+> **Defender perspective:** See [`defender/`](defender/README.md) for 15 C++ files showing the defensive detection logic behind these protections.  
+> It explains how to detect Frida, root, emulators, debuggers, hooks, and TLS interception with hardened native checks.
+
 ---
 
 ## 🎯 Key Features
