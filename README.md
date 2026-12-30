@@ -4,8 +4,11 @@
 
 A comprehensive Frida script that bypasses all security protections in Talsec, freeRASP, FreeRASP KMP, Flutter applications, and similar Android security frameworks. This script provides **19 layers of protection bypass**, making it one of the most complete anti-detection scripts available.
 
+<<<<<<< HEAD
 > **Defender perspective:** See [`defender/`](defender/README.md) for 15 C++ files showing the defensive detection logic behind these protections.  
 > It explains how to detect Frida, root, emulators, debuggers, hooks, and TLS interception with hardened native checks.
+=======
+>>>>>>> cde6b50e44f51df1b87956a3ab4d9beb287e9108
 
 ---
 
@@ -297,6 +300,22 @@ The author assumes no responsibility for misuse of this script. Users are solely
 - **Portfolio**: https://ishanoshada.com
 - **GitHub**: https://github.com/ishanoshada
 
+<p align="center">
+  <a href="https://www.paypal.com/donate/?business=ic31908%40gmail.com&currency_code=USD">
+    <img src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" alt="Donate with PayPal" height="80">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.paypal.com/donate/?business=ic31908%40gmail.com&currency_code=USD">
+    <img src="https://raw.githubusercontent.com/elestyle/elepay-payment-logos/master/payment_logos/svg/paypal.svg" alt="Donate with PayPal" height="100">
+  </a>
+</p>
+
+
 
 *Made with ❤️ for the security research community*  
 *Remember: With great power comes great responsibility!*
+
+
+![Views](https://dynamic-repo-badges.vercel.app/svg/count/7/Repository%20Views/unfirdabya)
