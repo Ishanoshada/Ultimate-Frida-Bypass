@@ -29,6 +29,35 @@ offensive toolkit.
 | `13_rasp_keyword_artifact_detection.cpp` | Consolidated RASP keyword scanner (Frida, root, Xposed, emulator, debugger, insecure props) over `/proc` | Part 1: `BufferedReader` keyword filtering; Part 13: buffer scrubbing |
 | `14_rasp_config_audit.cpp` | Audits TalsecConfig: build-time package constant, base64 SHA-256 cert pin, `prod`, `killOnBypass`, watcher mail | Part 6: `killOnBypass` / cert hash hooks |
 | `15_jni_native_bridge.cpp` | JNI entry points (`nativeRunChecks`, `nativeCreateNonce`) + nonce generation for server attestation | Integration layer |
+| `16_developer_options_detection.cpp` | Native props + USB gadget sysfs developer/ADB indicators | Part 2: `Settings` developer/ADB hooks |
+| `17_package_visibility_audit.cpp` | Cross-check `/data/app` disk entries against PackageManager snapshot + installer | Part 10: `PackageManager` hiding hooks |
+| `18_native_property_integrity.cpp` | Compare native properties with raw `build.prop` files and `/proc/cmdline` | Parts 3 & 15: property spoofing |
+| `19_vpn_interface_detection.cpp` | Parse `/proc/net/dev`, route tables and `if_inet6` for VPN/tunnel interfaces | Part 17: `NetworkInfo.isVpn` hook |
+| `20_native_prologue_integrity.cpp` | Inspect sensitive libc symbol prologues for inline hook trampolines | Parts 13 & 19: libc/Debug hooks |
+| `21_trust_store_integrity.cpp` | User CA directories, system CA count, writable-path TLS libraries in maps | Parts 9 & 12: SSL/ProviderInstaller hooks |
+| `22_content_provider_visibility_audit.cpp` | HMA provider authority, `/proc` process and `/data/app` directory scan | Part 16: Hide My Applist bypass |
+| `23_pairip_license_integrity.cpp` | Native audit of PairIP license state, installer check, freshness, cert pin | Part 7: `LicenseClient` hooks |
+| `24_crashlytics_telemetry_integrity.cpp` | Compare Crashlytics environment telemetry with native root/emulator/debug truth | Part 8: `CommonUtils` hooks |
+| `25_screen_capture_guard.cpp` | Display security policy audit (`FLAG_SECURE`, MediaProjection, overlays) | Part 18: `createScreenCaptureIntent` hook |
+
+## Frida hook scripts
+
+Every `.cpp` in this folder has a matching standalone Frida script in
+[`hooks/`](hooks/), using the same numeric prefix and base name, e.g.
+`04_thread_detection.cpp` -> `hooks/04_thread_detection.js`.
+
+Load one or more together with `main.js`:
+
+```bash
+frida -H 127.0.0.1:9999 -f <package> --no-pause \
+  -l main.js \
+  -l defender/hooks/04_thread_detection.js \
+  -l defender/hooks/07_debugger_detection.js \
+  -l defender/hooks/20_native_prologue_integrity.js
+```
+
+The hooks cover both the Java APIs and the native syscall/proc paths used by the
+corresponding defender checks. `main.js` itself is not modified by these files.
 
 ## Build notes
 
